@@ -10,6 +10,7 @@ import type {Aquarium} from "@/components/AquariumsModule";
 import MeasurementsModule from "@/components/MeasurementsModule";
 import PhControllerMeasurementStatus from "@/components/PhControllerMeasurementStatus";
 import MeasurementBiologyStatus from "@/components/MeasurementBiologyStatus";
+import ReverseOsmosisModule from "@/components/ReverseOsmosisModule";
 
 const fields=[["ph","pH",""],["gh","GH","°dGH"],["kh","KH","°dKH"],["no2","NO₂","mg/l"],["no3","NO₃","mg/l"],["nh4","NH₄","mg/l"],["po4","PO₄","mg/l"],["fe","Fe","mg/l"],["k","K","mg/l"],["mg","Mg","mg/l"],["ca","Ca","mg/l"],["tds","TDS","ppm"],["ec","Vodivosť","µS/cm"],["temperature","Teplota","°C"],["o2","O₂","mg/l"]] as const;
 const colors=["#0f766e","#2563eb","#dc2626","#9333ea","#d97706","#0891b2","#65a30d","#db2777","#4f46e5","#059669","#ea580c","#7c3aed","#0284c7","#be123c","#16a34a","#475569"];
@@ -111,6 +112,6 @@ function MeasurementTrendChart({aquariums}:{aquariums:Aquarium[]}){
  </>
 }
 
-type MeasurementTab="new"|"history"|"biology"|"trend";
-export default function MeasurementsPage({aquariums}:{aquariums:Aquarium[]}){const[tab,setTab]=useState<MeasurementTab>("new");if(!aquariums.length)return <section className="card"><h3>Merania</h3><p>Najprv vytvor akvárium.</p></section>;return <div className="measurements-v1"><div className="measurements-v1-tabs">{[["new","Nové meranie"],["history","História meraní"],["biology","Biologické vyhodnotenie"],["trend","Graf vývoja"]].map(([key,label])=><button key={key} type="button" className={tab===key?"active":""} onClick={()=>setTab(key as MeasurementTab)}>{label}</button>)}</div><div className={`measurements-v1-content measurements-${tab}`}>{tab==="new"?<><PhControllerMeasurementStatus aquariums={aquariums}/><MeasurementsModule aquariums={aquariums} view="new"/></>:tab==="history"?<MeasurementsModule aquariums={aquariums} view="history"/>:tab==="biology"?<MeasurementBiologyStatus aquariums={aquariums}/>:<MeasurementTrendChart aquariums={aquariums}/>}</div></div>}
+type MeasurementTab="new"|"history"|"biology"|"trend"|"ro";
+export default function MeasurementsPage({aquariums}:{aquariums:Aquarium[]}){const[tab,setTab]=useState<MeasurementTab>("new");if(!aquariums.length)return <section className="card"><h3>Merania</h3><p>Najprv vytvor akvárium.</p></section>;return <div className="measurements-v1"><div className="measurements-v1-tabs">{[["new","Nové meranie"],["history","História meraní"],["biology","Biologické vyhodnotenie"],["trend","Graf vývoja"],["ro","Reverzná osmóza"]].map(([key,label])=><button key={key} type="button" className={tab===key?"active":""} aria-pressed={tab===key} onClick={()=>setTab(key as MeasurementTab)}>{label}</button>)}</div><div className={`measurements-v1-content measurements-${tab}`}>{tab==="new"?<><PhControllerMeasurementStatus aquariums={aquariums}/><MeasurementsModule aquariums={aquariums} view="new"/></>:tab==="history"?<MeasurementsModule aquariums={aquariums} view="history"/>:tab==="biology"?<MeasurementBiologyStatus aquariums={aquariums}/>:tab==="trend"?<MeasurementTrendChart aquariums={aquariums}/>:<ReverseOsmosisModule aquariums={aquariums}/>}</div></div>}
 
