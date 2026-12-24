@@ -12,6 +12,7 @@ import "./fertilizing-v1.css";
 import "./tasks-v1.css";
 import "./settings-v1.css";
 import "./preferences-runtime.css";
+import "./duoakva-brand.css";
 import UserPreferencesRuntime from "@/components/UserPreferencesRuntime";
 import AppErrorTelemetry from "@/components/AppErrorTelemetry";
 export const metadata={title:"DuoAkva Diary",description:"Inteligentný akvaristický denník"};

@@ -1,0 +1,148 @@
+/* DuoAkva brand theme.
+   Visual layer for Diary, aligned with the live DuoAkva shop.
+   Existing modules, responsive layouts and semantic measurement states are retained. */
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --ink: #17252a;
+  --muted: #657079;
+  --line: #e0e5e9;
+  --a: #24765e;
+  --a2: #176579;
+  --nav: #ffffff;
+  --soft: #e9f4f0;
+  --shadow: 0 4px 18px rgba(24, 49, 56, .055);
+  --brand-green-dark: #1c624e;
+  --brand-focus: #176579;
+  --brand-radius: 20px;
+}
+body { background:var(--bg); color:var(--ink); font-family:Roboto,Arial,sans-serif; }
+button,input,textarea,select { font:inherit; }
+a { color:var(--a2); }
+h1,h2,h3 { letter-spacing:-.025em; }
+h1 { font-weight:700; font-size:clamp(28px,3vw,38px); }
+h2,h3 { font-weight:700; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--brand-focus); outline-offset:3px; }
+button:disabled { opacity:.62; cursor:not-allowed; transform:none; }
+button,.link { border-radius:25px; background:#fff; border-color:var(--line); font-weight:600; }
+button:hover,.link:hover { border-color:#b7cec6; background:#f0f7f4; }
+button.primary,a.primary,.feedback-fab { background:var(--a)!important; color:white!important; border:1px solid var(--a)!important; box-shadow:none!important; border-radius:25px!important; padding:11px 18px; font-weight:600; line-height:1.35; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+button.primary:hover,a.primary:hover,.feedback-fab:hover { background:var(--brand-green-dark)!important; border-color:var(--brand-green-dark)!important; transform:none; }
+button.primary:disabled { background:#7b9d91!important; border-color:#7b9d91!important; }
+.selected { color:var(--a); border-color:#aecdc0; background:var(--soft); }
+.card,.app .v1d-card,.app .v1d-mini,.app .v1d-empty,.summary-tile,.landing-features article,.legal-card { background:#fff; border-color:var(--line); border-radius:var(--brand-radius); box-shadow:var(--shadow); }
+.card:hover { border-color:#cdd8dc; box-shadow:0 6px 22px rgba(24,49,56,.07); }
+.form label { color:#43545a; font-weight:600; }
+.form input:not([type=checkbox]):not([type=radio]):not([type=range]),.form select,.form textarea { color:var(--ink); background:#f8f9fa; border-color:var(--line); border-radius:9px; }
+.form input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,.form select:focus,.form textarea:focus { background:white; border-color:var(--a2); box-shadow:0 0 0 3px #17657915; }
+input[type=checkbox],input[type=radio],input[type=range] { accent-color:var(--a); }
+.notice { background:#eef7f3; border-color:#c8dfd4; color:var(--ink); }
+a.duoakva-brand-logo,.duoakva-brand-logo { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--a2); min-width:0; flex-shrink:0; }
+.duoakva-brand-logo img { display:block; width:145px; height:auto; max-width:100%; object-fit:contain; }
+.duoakva-brand-logo b { font-size:15px; font-weight:700; color:var(--a2); border-left:1px solid var(--line); padding-left:9px; white-space:nowrap; }
+/* Private workspace: intentionally retains the Diary navigation and page structure. */
+.app { grid-template-columns:248px minmax(0,1fr); }
+.app>aside { background:#fff; color:var(--ink); box-shadow:none; border-right:1px solid var(--line); padding:22px 15px; }
+.app>aside .logo { margin:0 2px 25px; color:var(--ink); display:flex; align-items:center; gap:5px; letter-spacing:0; }
+.app>aside .logo:before { content:none; display:none; }
+.app>aside .logo .duoakva-brand-logo img { width:134px; }
+.app>aside .logo .duoakva-brand-logo b { color:var(--a2); }
+.app>aside button { color:#43545a; background:transparent; border:1px solid transparent; border-radius:10px; font-weight:600; padding:12px 12px; box-shadow:none; }
+.app>aside button.on { color:var(--a); background:#e9f4f0; border-color:#d6e8df; box-shadow:inset 3px 0 var(--a); }
+.app>aside button:hover { color:var(--a); background:#f0f6f3; transform:none; }
+.app>main { max-width:1500px; margin:0 auto; padding:30px; }
+.app>main>header { padding:0 0 18px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+.app>main>header small { color:#657079; letter-spacing:.08em; }
+.account { border-radius:25px; color:var(--a2); box-shadow:none; }
+.hero { background:var(--a2); border-radius:20px; box-shadow:none; }
+.hero:after { opacity:.65; }
+.mode-tabs,.v1-aquarium-tabs { background:#e9edf0; border:1px solid var(--line); border-radius:12px; }
+.mode-tabs button.selected,.v1-aquarium-tabs button.active { color:var(--a)!important; background:white!important; box-shadow:0 1px 5px #1a313a12!important; }
+.toolbar>label:first-child,.aquarium-context-switcher,.catalog-result,.aquarium-status,.aquarium-multi-picker { background:#fff; border-color:var(--line); box-shadow:var(--shadow); }
+.aquarium-context-icon,.summary-tile svg,.landing-features svg { background:var(--soft); color:var(--a); }
+.aquarium-context-label { background:var(--soft); color:var(--a)!important; }
+.measurement-values span,.measurement-mini-grid span,.analysis-facts span { background:#f3f5f6; }
+.app .v1d { --v1:var(--a); --ink:#17252a; --muted:#657079; --line:#e0e5e9; }
+.app .v1d-card-head>svg { color:var(--a2); }
+.app .v1d-mini>div,.app .v1d-rec>b,.app .v1d-task-icon:not(.late) { background:var(--soft); color:var(--a); }
+/* Module-level panels with existing higher-specificity declarations. Status colours are untouched. */
+.app :is(.v1-aquarium-content,.photo-diary-v1,.measurements-v1,.fertilizing-v1-content,.maintenance-v1-content,.settings-v1-content,.tasks-v1) .card:not(.settings-danger):not(.dosing-console) { border-color:var(--line)!important; border-radius:20px!important; box-shadow:var(--shadow)!important; }
+.app :is(.v1-aquarium-workspace,.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1) { color:var(--ink); }
+.app :is(.v1-aquarium-content,.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1) .form label { color:#43545a; }
+.app :is(.v1-aquarium-content,.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1) .form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) { border-color:var(--line)!important; background:#f8f9fa!important; color:var(--ink)!important; border-radius:9px!important; }
+.app :is(.v1-aquarium-content,.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1) .form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus { border-color:var(--a2)!important; background:#fff!important; }
+.app :is(.settings-v1-tabs,.tasks-v1-tabs,.fertilizing-v1-tabs,.maintenance-v1-tabs) button.active { background:var(--a)!important; border-color:var(--a)!important; color:#fff!important; }
+.app :is(.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1,.v1-aquarium-content) button.primary,.app .settings-v1 a.primary { background:var(--a)!important; border-color:var(--a)!important; color:white!important; border-radius:25px!important; box-shadow:none!important; }
+.app :is(.photo-diary-v1,.measurements-v1,.fertilizing-v1,.maintenance-v1,.settings-v1,.tasks-v1,.v1-aquarium-content) button.primary:hover,.app .settings-v1 a.primary:hover { background:var(--brand-green-dark)!important; border-color:var(--brand-green-dark)!important; }
+.plant-v1-card,.equipment-v1-photo,.fertilizer-dose-modal,.feedback-panel { border-color:var(--line); }
+.app .feedback-fab { width:52px; height:52px; padding:0; border-radius:50%!important; }
+/* Public pages and authentication. */
+.public-site { background:var(--bg); }
+.public-nav { width:100%; padding:19px max(22px,calc((100% - 1180px)/2)); background:white; border-bottom:1px solid var(--line); margin:0; }
+.public-nav .duoakva-brand-logo img { width:164px; }
+.public-nav-actions>a:not(.primary) { color:var(--a2); font-weight:600; }
+.public-main { width:min(1180px,calc(100% - 40px)); }
+.landing-hero { margin:30px 0 24px; padding:clamp(28px,4vw,48px); border-radius:20px; border:1px solid var(--line); background:white; color:var(--ink); box-shadow:var(--shadow); gap:28px; }
+.landing-hero:after { content:none; }
+.landing-hero .eyebrow { color:var(--a2); font-weight:700; letter-spacing:.075em; }
+.landing-hero h1 { font-size:clamp(34px,4.5vw,58px); line-height:1.08; color:var(--ink); letter-spacing:-.035em; margin:14px 0 16px; }
+.landing-hero p { color:#43545a; font-size:17px; line-height:1.6; margin:0; }
+.landing-hero small { color:var(--muted); line-height:1.5; }
+.landing-actions .link { background:#fff; color:var(--a2); border-color:#c3d6d9; padding:11px 18px; text-align:center; }
+.landing-actions .link:hover { background:#eaf3f6; }
+.landing-visual { background:linear-gradient(145deg,#e9f4f0,#eaf2f6); border:1px solid #dfe9e6; border-radius:20px; padding:32px 16px; min-height:285px; }
+.landing-logo-orb { background:var(--a2); border-radius:50%; width:205px; height:205px; box-shadow:none; }
+.landing-logo-orb span { color:#d5e9e9; }
+.landing-features { gap:16px; }
+.landing-features article { padding:24px; }
+.landing-features h3 { font-size:18px; margin:12px 0 8px; }
+.public-footer { background:#fff; color:var(--muted); border-top:1px solid var(--line); }
+.public-footer a,.legal-card a,.app-legal-footer a { color:var(--a2); }
+.public-footer small { color:var(--muted); }
+.auth { max-width:510px; margin:clamp(24px,6vh,70px) auto; padding:16px; }
+.auth>.card { padding:30px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:var(--shadow); }
+.auth>.card .auth-brand { margin:0 0 20px; }
+.auth>.card h1 { font-size:32px; }
+.auth>.card .form { gap:15px; }
+.auth>.card .primary { min-height:44px; }
+.auth>.card .form-actions button { padding:10px 14px; }
+.auth .app-legal-footer { margin-top:26px; }
+@media(max-width:1100px) and (min-width:901px) {
+  .app {grid-template-columns:218px minmax(0,1fr);}
+  .app>main {padding:24px;}
+  .app>aside .logo .duoakva-brand-logo img {width:112px;}
+  .app>aside .logo .duoakva-brand-logo b {font-size:13px;padding-left:6px;}
+}
+@media(max-width:900px) {
+  .app>aside {padding:10px 12px; border-right:0; border-bottom:1px solid var(--line); box-shadow:0 3px 12px #16343c0b;}
+  .app>aside .logo {margin:0 8px 0 0;}
+  .app>aside .logo .duoakva-brand-logo img {width:100px;}
+  .app>aside button {padding:10px; font-size:13px;}
+  .app>aside button.on {box-shadow:inset 0 -3px var(--a);}
+  .app>main {padding:18px;}
+  .app>main>header {padding-bottom:13px;margin-bottom:16px;}
+  .landing-hero {gap:0;}
+  .landing-visual {display:none;}
+}
+@media(max-width:560px) {
+  .app>aside {padding:8px;}
+  .app>aside .logo .duoakva-brand-logo img {width:92px;}
+  .app>aside .logo b {display:none;}
+  .app>aside button {font-size:12px;padding:8px 10px;}
+  .app>main {padding:12px;}
+  .public-nav {padding:12px;gap:8px;align-items:center;}
+  .public-nav .duoakva-brand-logo img {width:104px;}
+  .public-nav .duoakva-brand-logo b {font-size:12px;padding-left:5px;}
+  .public-nav a.primary {font-size:12px;padding:9px 10px;white-space:normal;text-align:center;}
+  .public-main {width:calc(100% - 24px);}
+  .landing-hero {margin:14px 0 18px;padding:24px;}
+  .landing-hero h1 {font-size:35px;}
+  .landing-hero p {font-size:16px;}
+  .landing-features article {padding:18px;}
+  .auth {padding:12px;}
+  .auth>.card {padding:22px;}
+  .auth>.card h1 {font-size:28px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.link,.card {transition:none;}
+}
